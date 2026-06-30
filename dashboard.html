@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | EcoTrack</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="logo">EcoTrack</div>
+            <nav>
+                <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="calculator.html"><i class="fas fa-calculator"></i> Calculator</a>
+                <a href="tasks.html"><i class="fas fa-check-square"></i> Tasks</a>
+                <a href="chatbot.html"><i class="fas fa-robot"></i> AI Assistant</a>
+                <a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a>
+                <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-nav">
+                <input type="text" placeholder="Search activities...">
+                <div class="user-info">
+                    <button id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <div class="avatar">U</div>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="card"><h3>Carbon Score</h3><p id="carbonScore">42 kg</p></div>
+                <div class="card"><h3>Eco Points</h3><p id="ecoPoints">1,240</p></div>
+                <div class="card"><h3>Weekly Streak</h3><p id="streak">12 Days</p></div>
+            </section>
+
+            <section class="chart-container">
+                <canvas id="weeklyChart"></canvas>
+            </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

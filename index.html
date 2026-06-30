@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack — Your Sustainability Companion</title>
+  <meta name="description" content="Track your carbon footprint, log daily activities, complete eco tasks, and build a greener lifestyle with EcoTrack." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="steps.css" />
+</head>
+<body class="dark-mode">
+
+<!-- ═══════════════════════════════════════════
+     LOADING SCREEN
+══════════════════════════════════════════════ -->
+<div id="loadingScreen" class="loading-screen">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <div class="loader-leaf">🌿</div>
+      <h1>EcoTrack</h1>
+    </div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <p class="loader-text">Initialising your green journey…</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     AUTH SCREEN
+══════════════════════════════════════════════ -->
+<div id="authScreen" class="auth-screen hidden">
+  <div class="auth-bg-art"></div>
+  <div class="auth-container">
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabSignup" onclick="showAuthTab('signup')">Sign Up</button>
+      <button class="auth-tab" id="tabLogin" onclick="showAuthTab('login')">Login</button>
+    </div>
+
+    <!-- SIGN UP FLOW -->
+    <div id="signupFlow">
+      <!-- Step 1 -->
+      <div class="auth-step active" id="step1">
+        <div class="auth-logo"><span class="leaf-icon">🌿</span><span>EcoTrack</span></div>
+        <h2>Create your account</h2>
+        <p class="auth-sub">Join millions building a greener planet</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="signupName" placeholder="Your name" /></div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="signupEmail" placeholder="you@example.com" /></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="signupPass" placeholder="••••••••" /></div>
+        </div>
+        <button class="btn-primary" onclick="goStep(2)">Continue <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- Step 2 — Profile Setup -->
+      <div class="auth-step" id="step2">
+        <div class="step-indicator"><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
+        <h2>Your Profile</h2>
+        <p class="auth-sub">Help us personalise your eco journey</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Age</label>
+            <div class="input-wrap"><i class="fas fa-birthday-cake"></i><input type="number" id="profileAge" placeholder="25" min="10" max="100" /></div>
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <div class="input-wrap"><i class="fas fa-weight"></i><input type="number" id="profileWeight" placeholder="70" /></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Height (cm)</label>
+            <div class="input-wrap"><i class="fas fa-ruler-vertical"></i><input type="number" id="profileHeight" placeholder="170" /></div>
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <div class="input-wrap"><i class="fas fa-city"></i><input type="text" id="profileCity" placeholder="Chennai" /></div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="goStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+        <button class="btn-ghost" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+
+      <!-- Step 3 — Goals -->
+      <div class="auth-step" id="step3">
+        <div class="step-indicator"><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot active"></span></div>
+        <h2>Set Your Goals</h2>
+        <p class="auth-sub">What do you want to achieve?</p>
+        <div class="goal-grid">
+          <div class="goal-card" data-goal="reduce_carbon" onclick="toggleGoal(this)">
+            <div class="goal-icon">🌍</div>
+            <span>Reduce Carbon</span>
+          </div>
+          <div class="goal-card" data-goal="active_lifestyle" onclick="toggleGoal(this)">
+            <div class="goal-icon">🚴</div>
+            <span>Active Lifestyle</span>
+          </div>
+          <div class="goal-card" data-goal="save_energy" onclick="toggleGoal(this)">
+            <div class="goal-icon">⚡</div>
+            <span>Save Energy</span>
+          </div>
+          <div class="goal-card" data-goal="eat_green" onclick="toggleGoal(this)">
+            <div class="goal-icon">🥗</div>
+            <span>Eat Green</span>
+          </div>
+          <div class="goal-card" data-goal="zero_waste" onclick="toggleGoal(this)">
+            <div class="goal-icon">♻️</div>
+            <span>Zero Waste</span>
+          </div>
+          <div class="goal-card" data-goal="eco_commute" onclick="toggleGoal(this)">
+            <div class="goal-icon">🚇</div>
+            <span>Eco Commute</span>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="completeSignup()">Start My Journey 🌿</button>
+        <button class="btn-ghost" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginFlow" class="hidden">
+      <div class="auth-logo"><span class="leaf-icon">🌿</span><span>EcoTrack</span></div>
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Continue your eco journey</p>
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="loginEmail" placeholder="you@example.com" /></div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="loginPass" placeholder="••••••••" /></div>
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Login <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════════════ -->
+<div id="appShell" class="app-shell hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">EcoTrack</span>
+    </div>
+
+    <div class="sidebar-profile" id="sidebarProfile">
+      <div class="sidebar-avatar" id="sidebarAvatar">U</div>
+      <div>
+        <div class="sidebar-name" id="sidebarName">User</div>
+        <div class="sidebar-level" id="sidebarLevel">🌱 Beginner</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-link active" data-view="dashboard" onclick="navigate('dashboard')">
+        <i class="fas fa-home"></i><span>Dashboard</span>
+      </a>
+      <a class="nav-link" data-view="logger" onclick="navigate('logger')">
+        <i class="fas fa-pen-to-square"></i><span>Daily Log</span>
+      </a>
+      <a class="nav-link" data-view="tasks" onclick="navigate('tasks')">
+        <i class="fas fa-check-circle"></i><span>Daily Tasks</span>
+        <span class="task-badge" id="taskBadge">0</span>
+      </a>
+      <a class="nav-link" data-view="steps" onclick="navigate('steps')">
+        <i class="fas fa-person-walking"></i><span>Step Counter</span>
+        <span class="step-nav-badge" id="stepNavBadge"></span>
+      </a>
+      <a class="nav-link" data-view="ai" onclick="navigate('ai')">
+        <i class="fas fa-robot"></i><span>AI Assistant</span>
+      </a>
+      <a class="nav-link" data-view="reports" onclick="navigate('reports')">
+        <i class="fas fa-file-chart-column"></i><span>Reports</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="eco-wallet">
+        <i class="fas fa-coins"></i>
+        <span id="sidebarCoins">0</span> EcoCoins
+      </div>
+      <div class="sync-status-row">
+        <i class="fas fa-cloud"></i>
+        <span id="syncStatus">Connecting…</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOPBAR -->
+  <div class="mobile-topbar">
+    <button onclick="toggleSidebar()" class="hamburger-btn" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+    <div class="mobile-logo">🌿 EcoTrack</div>
+    <button onclick="toggleTheme()" class="theme-toggle-btn"><i class="fas fa-circle-half-stroke"></i></button>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ─── DASHBOARD VIEW ─── -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Dashboard</h1>
+          <p class="view-sub" id="dashGreet">Good morning! Here's your eco summary.</p>
+        </div>
+        <div class="header-actions">
+          <button onclick="toggleTheme()" class="icon-btn" title="Toggle Theme"><i class="fas fa-circle-half-stroke"></i></button>
+          <div class="notif-btn"><i class="fas fa-bell"></i><span class="notif-dot"></span></div>
+        </div>
+      </div>
+
+      <!-- Today's Quick Tasks -->
+      <div class="quick-tasks-card">
+        <h3>⚡ Today's Quick Tasks</h3>
+        <div id="quickTasksPreview"></div>
+        <button class="btn-outline-green" onclick="navigate('tasks')">View All Tasks →</button>
+      </div>
+
+      <!-- STATS STRIP -->
+      <div class="stats-strip">
+        <div class="stat-card green">
+          <div class="stat-icon"><i class="fas fa-leaf"></i></div>
+          <div>
+            <div class="stat-val" id="statCarbonToday">0.0</div>
+            <div class="stat-label">kg CO₂ Today</div>
+          </div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon"><i class="fas fa-star"></i></div>
+          <div>
+            <div class="stat-val" id="statEcoPoints">0</div>
+            <div class="stat-label">Eco Points</div>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon"><i class="fas fa-fire"></i></div>
+          <div>
+            <div class="stat-val" id="statStreak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon"><i class="fas fa-coins"></i></div>
+          <div>
+            <div class="stat-val" id="statCoins">0</div>
+            <div class="stat-label">EcoCoins</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIE CHARTS ROW -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="fas fa-utensils"></i> Food Emissions</h3>
+            <div class="chart-total" id="foodTotal">0 kg CO₂</div>
+          </div>
+          <div class="chart-wrap"><canvas id="foodPieChart"></canvas></div>
+          <div class="chart-legend" id="foodLegend"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="fas fa-bolt"></i> Energy Usage</h3>
+            <div class="chart-total" id="energyTotal">0 kg CO₂</div>
+          </div>
+          <div class="chart-wrap"><canvas id="energyPieChart"></canvas></div>
+          <div class="chart-legend" id="energyLegend"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3><i class="fas fa-car"></i> Travel Emissions</h3>
+            <div class="chart-total" id="travelTotal">0 kg CO₂</div>
+          </div>
+          <div class="chart-wrap"><canvas id="travelPieChart"></canvas></div>
+          <div class="chart-legend" id="travelLegend"></div>
+        </div>
+      </div>
+
+      <!-- WEEKLY PIE CHART -->
+      <div class="wide-chart-card">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-chart-pie"></i> Weekly Carbon Breakdown</h3>
+          <span class="chart-badge">Last 7 Days</span>
+        </div>
+        <div class="weekly-pie-container">
+          <div class="weekly-pie-canvas-wrap">
+            <canvas id="weeklyPieChart" width="180" height="180"></canvas>
+          </div>
+          <div id="weeklyPieLegend" class="chart-legend"></div>
+        </div>
+      </div>
+
+      <!-- LEVEL CARD -->
+      <div class="bottom-row">
+        <div class="level-card">
+          <h3>🏆 Eco Level</h3>
+          <div class="level-name" id="levelName">🌱 Beginner</div>
+          <div class="level-bar-wrap">
+            <div class="level-bar" id="levelBar" style="width:0%"></div>
+          </div>
+          <div class="level-meta"><span id="levelXP">0</span> / <span id="levelMax">500</span> XP</div>
+          <div class="level-next">Next: <span id="levelNext">🌿 Green Explorer</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── LOGGER VIEW ─── -->
+    <section class="view" id="view-logger">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Daily Log Calculator</h1>
+          <p class="view-sub">Log your activities to calculate your carbon footprint</p>
+        </div>
+        <div class="header-actions">
+          <div class="log-date" id="logDate"></div>
+        </div>
+      </div>
+
+      <div class="logger-tabs">
+        <button class="log-tab active" onclick="switchLogTab('food', this)"><i class="fas fa-utensils"></i> Food</button>
+        <button class="log-tab" onclick="switchLogTab('energy', this)"><i class="fas fa-bolt"></i> Energy</button>
+        <button class="log-tab" onclick="switchLogTab('travel', this)"><i class="fas fa-car"></i> Travel</button>
+      </div>
+
+      <!-- FOOD LOG -->
+      <div class="log-section active" id="logFood">
+        <div class="log-grid">
+          <div class="log-item-card" data-cat="food" data-type="veg" data-co2="0.5" data-emoji="🥗">
+            <div class="log-item-icon">🥗</div>
+            <div class="log-item-name">Vegetarian Meal</div>
+            <div class="log-item-co2">0.5 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="food" data-type="nonveg" data-co2="2.5" data-emoji="🍗">
+            <div class="log-item-icon">🍗</div>
+            <div class="log-item-name">Non-Veg Meal</div>
+            <div class="log-item-co2">2.5 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="food" data-type="vegan" data-co2="0.3" data-emoji="🌱">
+            <div class="log-item-icon">🌱</div>
+            <div class="log-item-name">Vegan Meal</div>
+            <div class="log-item-co2">0.3 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="food" data-type="fastfood" data-co2="3.5" data-emoji="🍔">
+            <div class="log-item-icon">🍔</div>
+            <div class="log-item-name">Fast Food</div>
+            <div class="log-item-co2">3.5 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="food" data-type="organic" data-co2="0.2" data-emoji="🌾">
+            <div class="log-item-icon">🌾</div>
+            <div class="log-item-name">Organic Food</div>
+            <div class="log-item-co2">0.2 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="food" data-type="foodwaste" data-co2="1.2" data-emoji="🗑️">
+            <div class="log-item-icon">🗑️</div>
+            <div class="log-item-name">Food Waste</div>
+            <div class="log-item-co2">1.2 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="log-summary-bar">
+          <span>Food Carbon Today: <strong id="foodLogTotal">0.0 kg CO₂</strong></span>
+          <button class="btn-save-log" onclick="saveLog()"><i class="fas fa-check"></i> Save Log</button>
+        </div>
+      </div>
+
+      <!-- ENERGY LOG -->
+      <div class="log-section" id="logEnergy">
+        <div class="log-grid">
+          <div class="log-item-card" data-cat="energy" data-type="ac" data-co2="1.5" data-emoji="❄️">
+            <div class="log-item-icon">❄️</div>
+            <div class="log-item-name">AC (1 hour)</div>
+            <div class="log-item-co2">1.5 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="energy" data-type="laptop" data-co2="0.05" data-emoji="💻">
+            <div class="log-item-icon">💻</div>
+            <div class="log-item-name">Laptop (1 hour)</div>
+            <div class="log-item-co2">0.05 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="energy" data-type="tv" data-co2="0.1" data-emoji="📺">
+            <div class="log-item-icon">📺</div>
+            <div class="log-item-name">TV (1 hour)</div>
+            <div class="log-item-co2">0.1 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="energy" data-type="washing" data-co2="0.8" data-emoji="🫧">
+            <div class="log-item-icon">🫧</div>
+            <div class="log-item-name">Washing Machine</div>
+            <div class="log-item-co2">0.8 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="energy" data-type="solar" data-co2="-1.0" data-emoji="☀️">
+            <div class="log-item-icon">☀️</div>
+            <div class="log-item-name">Solar Panel</div>
+            <div class="log-item-co2">−1.0 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+          <div class="log-item-card" data-cat="energy" data-type="mobile" data-co2="0.01" data-emoji="📱">
+            <div class="log-item-icon">📱</div>
+            <div class="log-item-name">Mobile Charge</div>
+            <div class="log-item-co2">0.01 kg CO₂</div>
+            <div class="log-item-controls">
+              <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+              <span class="qty-val">0</span>
+              <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="log-summary-bar">
+          <span>Energy Carbon Today: <strong id="energyLogTotal">0.0 kg CO₂</strong></span>
+          <button class="btn-save-log" onclick="saveLog()"><i class="fas fa-check"></i> Save Log</button>
+        </div>
+      </div>
+
+      <!-- TRAVEL LOG -->
+      <div class="log-section" id="logTravel">
+        <div class="form-group" style="max-width:300px; margin-bottom:1.5rem;">
+          <label>Distance Travelled Today (km)</label>
+          <div class="input-wrap"><i class="fas fa-road"></i><input type="number" id="travelKm" placeholder="e.g. 25" min="0" oninput="updateTravelCalc()" /></div>
+        </div>
+        <div class="log-grid">
+          <div class="log-item-card travel-type" data-cat="travel" data-type="car" data-co2per="0.21" data-emoji="🚗">
+            <div class="log-item-icon">🚗</div>
+            <div class="log-item-name">Car</div>
+            <div class="log-item-co2 travel-co2">0.21 kg/km</div>
+            <button class="select-travel-btn" onclick="selectTravel(this)">Select</button>
+          </div>
+          <div class="log-item-card travel-type" data-cat="travel" data-type="electric" data-co2per="0.05" data-emoji="🔋">
+            <div class="log-item-icon">🔋</div>
+            <div class="log-item-name">Electric Car</div>
+            <div class="log-item-co2 travel-co2">0.05 kg/km</div>
+            <button class="select-travel-btn" onclick="selectTravel(this)">Select</button>
+          </div>
+          <div class="log-item-card travel-type" data-cat="travel" data-type="bus" data-co2per="0.08" data-emoji="🚌">
+            <div class="log-item-icon">🚌</div>
+            <div class="log-item-name">Bus</div>
+            <div class="log-item-co2 travel-co2">0.08 kg/km</div>
+            <button class="select-travel-btn" onclick="selectTravel(this)">Select</button>
+          </div>
+          <div class="log-item-card travel-type" data-cat="travel" data-type="metro" data-co2per="0.04" data-emoji="🚇">
+            <div class="log-item-icon">🚇</div>
+            <div class="log-item-name">Metro / Train</div>
+            <div class="log-item-co2 travel-co2">0.04 kg/km</div>
+            <button class="select-travel-btn" onclick="selectTravel(this)">Select</button>
+          </div>
+          <div class="log-item-card travel-type" data-cat="travel" data-type="bike" data-co2per="0.0" data-emoji="🚲">
+            <div class="log-item-icon">🚲</div>
+            <div class="log-item-name">Bicycle</div>
+            <div class="log-item-co2 travel-co2">0.00 kg/km</div>
+            <button class="select-travel-btn" onclick="selectTravel(this)">Select</button>
+          </div>
+          <div class="log-item-card travel-type" data-cat="travel" data-type="flight" data-co2per="0.255" data-emoji="✈️">
+            <div class="log-item-icon">✈️</div>
+            <div class="log-item-name">Flight</div>
+            <div class="log-item-co2 travel-co2">0.255 kg/km</div>
+            <button class="select-travel-btn" onclick="selectTravel(this)">Select</button>
+          </div>
+        </div>
+        <div class="travel-result" id="travelResult">
+          <i class="fas fa-info-circle"></i> Select a transport type and enter distance.
+        </div>
+        <div class="log-summary-bar">
+          <span>Travel Carbon Today: <strong id="travelLogTotal">0.0 kg CO₂</strong></span>
+          <button class="btn-save-log" onclick="saveLog()"><i class="fas fa-check"></i> Save Log</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TASKS VIEW ─── -->
+    <section class="view" id="view-tasks">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Daily Tasks</h1>
+          <p class="view-sub">Complete tasks to earn Eco Points!</p>
+        </div>
+        <div class="tasks-points-badge">
+          <i class="fas fa-star"></i>
+          <span id="tasksPointsDisplay">0 Points Today</span>
+        </div>
+      </div>
+
+      <div class="tasks-progress-bar-wrap">
+        <div class="tasks-progress-bar" id="tasksProgressBar" style="width:0%"></div>
+        <span class="tasks-progress-label" id="tasksProgressLabel">0 / 0 tasks completed</span>
+      </div>
+
+      <div class="tasks-grid" id="tasksGrid">
+        <!-- Dynamically populated -->
+      </div>
+
+      <div class="tasks-complete-banner hidden" id="tasksCompleteBanner">
+        <div class="banner-icon">🎉</div>
+        <div>
+          <div class="banner-title">All Tasks Complete!</div>
+          <div class="banner-sub">You've earned a <strong>+50 Bonus EcoCoins</strong> today!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── AI VIEW ─── -->
+    <section class="view" id="view-ai">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">AI Assistant</h1>
+          <p class="view-sub">Your personal sustainability coach</p>
+        </div>
+        <div class="ai-status-badge"><span class="ai-dot"></span>Online</div>
+      </div>
+
+      <div class="ai-container">
+        <div class="ai-suggestions">
+          <p class="suggestions-label">Suggested Questions:</p>
+          <div class="suggestion-chips" id="suggestionChips"></div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg bot">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-bubble">
+              <p>Hello! I'm your EcoTrack AI Assistant. I can help you understand your carbon footprint, suggest eco-friendly habits, and answer sustainability questions. How can I help you today?</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          <button class="voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Voice Input"><i class="fas fa-microphone"></i></button>
+          <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything about sustainability…" onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="send-btn" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── REPORTS VIEW ─── -->
+    <section class="view" id="view-reports">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Reports</h1>
+          <p class="view-sub">Download your monthly activity report as a PDF</p>
+        </div>
+        <div class="report-month-select">
+          <select id="reportMonth" class="month-select">
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+          </select>
+          <select id="reportYear" class="month-select"></select>
+        </div>
+      </div>
+
+      <!-- REPORT PREVIEW CARD -->
+      <div class="report-preview-card" id="reportPreview">
+        <div class="report-header-branding">
+          <div class="report-logo">🌿 EcoTrack</div>
+          <div class="report-period" id="reportPeriodLabel">June 2026</div>
+        </div>
+
+        <div class="report-stats-grid">
+          <div class="rstat"><div class="rstat-val" id="rTotalCarbon">0.0</div><div class="rstat-label">Total CO₂ (kg)</div></div>
+          <div class="rstat"><div class="rstat-val" id="rTotalPoints">0</div><div class="rstat-label">Eco Points Earned</div></div>
+          <div class="rstat"><div class="rstat-val" id="rTasksDone">0</div><div class="rstat-label">Tasks Completed</div></div>
+          <div class="rstat"><div class="rstat-val" id="rStreak">0</div><div class="rstat-label">Longest Streak</div></div>
+        </div>
+
+        <div class="report-charts-mini">
+          <div class="report-chart-wrap">
+            <canvas id="reportPieFood" width="160" height="160"></canvas>
+            <p>Food</p>
+          </div>
+          <div class="report-chart-wrap">
+            <canvas id="reportPieEnergy" width="160" height="160"></canvas>
+            <p>Energy</p>
+          </div>
+          <div class="report-chart-wrap">
+            <canvas id="reportPieTravel" width="160" height="160"></canvas>
+            <p>Travel</p>
+          </div>
+        </div>
+
+        <div class="report-activity-log">
+          <h3>Activity Log</h3>
+          <table class="report-table">
+            <thead>
+              <tr><th>Date</th><th>Food CO₂</th><th>Energy CO₂</th><th>Travel CO₂</th><th>Total</th><th>Points</th></tr>
+            </thead>
+            <tbody id="reportTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="report-ai-insights">
+          <h3><i class="fas fa-robot"></i> AI Insights</h3>
+          <p id="reportInsightText">Log daily activities to get personalised AI insights!</p>
+        </div>
+      </div>
+
+      <div class="report-actions">
+        <button class="btn-download-pdf" onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> Download PDF</button>
+        <button class="btn-download-csv" onclick="downloadCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+      </div>
+    </section>
+
+    <!-- ─── STEPS VIEW ─── -->
+    <section class="view" id="view-steps">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Step Counter</h1>
+          <p class="view-sub">Daily walking tracker — resets at midnight 🌙 Completes tasks automatically!</p>
+        </div>
+        <div class="header-actions">
+          <div class="step-date-badge" id="stepDateBadge"></div>
+          <button class="icon-btn" onclick="resetTodaySteps()" title="Reset today's steps"><i class="fas fa-rotate-left"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP HERO -->
+      <div class="step-hero">
+        <div class="step-ring-wrap">
+          <svg class="step-svg" viewBox="0 0 220 220" width="220" height="220">
+            <circle cx="110" cy="110" r="90" class="step-ring-bg" />
+            <circle cx="110" cy="110" r="90" class="step-ring-fill" id="stepRingMain"
+              stroke-dasharray="565.49" stroke-dashoffset="565.49"
+              transform="rotate(-90 110 110)" />
+          </svg>
+          <div class="step-ring-content">
+            <div class="step-count-big" id="stepCountBig">0</div>
+            <div class="step-label-small">steps</div>
+            <div class="step-pct-label" id="stepPctBig">0%</div>
+          </div>
+        </div>
+
+        <div class="step-meta-grid">
+          <div class="step-meta-card">
+            <div class="step-meta-icon">📍</div>
+            <div class="step-meta-val" id="stepKmBig">0.00</div>
+            <div class="step-meta-label">km walked</div>
+          </div>
+          <div class="step-meta-card">
+            <div class="step-meta-icon">🔥</div>
+            <div class="step-meta-val" id="stepCalBig">0</div>
+            <div class="step-meta-label">calories burned</div>
+          </div>
+          <div class="step-meta-card">
+            <div class="step-meta-icon">🎯</div>
+            <div class="step-meta-val" id="stepGoalDisplay">10,000</div>
+            <div class="step-meta-label">daily goal</div>
+          </div>
+          <div class="step-meta-card">
+            <div class="step-meta-icon">⏱️</div>
+            <div class="step-meta-val" id="stepRemaining">10,000</div>
+            <div class="step-meta-label">steps left</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="step-controls-row">
+        <button class="step-pedo-btn" id="stepPedoBtn" onclick="togglePedometer()">
+          <i class="fas fa-play" id="stepPedoIcon"></i>
+          <span id="stepPedoLabel">Start Pedometer</span>
+        </button>
+        <div class="step-manual-btns">
+          <button class="step-add-btn" onclick="addSteps(100)">+100</button>
+          <button class="step-add-btn" onclick="addSteps(500)">+500</button>
+          <button class="step-add-btn" onclick="addSteps(1000)">+1K</button>
+          <div class="step-custom-group">
+            <input type="number" id="stepCustomInput" placeholder="Custom" class="step-custom-inp" min="1" />
+            <button class="step-add-btn" onclick="addCustomSteps()">Add</button>
+          </div>
+        </div>
+        <div class="step-goal-row">
+          <label>Daily Goal:</label>
+          <input type="number" id="stepGoalInput" class="step-goal-inp" value="10000" onchange="updateStepGoal(this.value)" />
+          <span>steps</span>
+        </div>
+      </div>
+
+      <!-- MILESTONES -->
+      <div class="step-milestones-card">
+        <h3>🏁 Today's Milestones</h3>
+        <div class="milestones-track" id="milestonesTrack"></div>
+      </div>
+
+      <!-- NOTIFICATION STATUS -->
+      <div class="notif-permission-card" id="notifPermCard">
+        <i class="fas fa-bell"></i>
+        <div>
+          <strong>Enable Notifications</strong>
+          <p>Get auto task alerts, step reminders, and daily summaries</p>
+        </div>
+        <button class="btn-enable-notif" onclick="requestNotificationPermission()">Enable</button>
+      </div>
+
+      <!-- WEEKLY STEPS CHART -->
+      <div class="wide-chart-card" style="margin-top:1.5rem">
+        <div class="chart-card-header">
+          <h3><i class="fas fa-chart-bar"></i> Weekly Steps</h3>
+          <span class="chart-badge">Last 7 Days</span>
+        </div>
+        <canvas id="weeklyStepsChart" height="110"></canvas>
+      </div>
+
+      <!-- YESTERDAY SUMMARY -->
+      <div class="yesterday-card" id="yesterdayCard" style="display:none">
+        <div class="ycard-icon">🌅</div>
+        <div>
+          <div class="ycard-title">Yesterday's Summary</div>
+          <div class="ycard-val" id="yesterdaySteps">0 steps · 0.00 km · 0 cal</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- FLOATING STEP WIDGET -->
+<div class="step-widget" id="stepWidget">
+  <div class="step-widget-header" id="stepWidgetHeader">
+    <span>🚶 Steps</span>
+    <div class="widget-header-actions">
+      <button onclick="navigate('steps')" class="widget-nav-btn" title="Open Step Counter"><i class="fas fa-arrow-up-right-from-square"></i></button>
+      <button onclick="toggleStepWidget()" class="widget-minimize-btn" id="widgetMinBtn">−</button>
+    </div>
+  </div>
+  <div class="step-widget-body" id="stepWidgetBody">
+    <div class="widget-ring-wrap">
+      <svg viewBox="0 0 80 80" width="80" height="80">
+        <circle cx="40" cy="40" r="32" class="widget-ring-bg" />
+        <circle cx="40" cy="40" r="32" class="widget-ring-fill" id="widgetRing"
+          stroke-dasharray="201.06" stroke-dashoffset="201.06"
+          transform="rotate(-90 40 40)" />
+      </svg>
+      <div class="widget-ring-center">
+        <span id="widgetStepCount">0</span>
+        <span class="widget-pct" id="widgetPct">0%</span>
+      </div>
+    </div>
+    <div class="widget-info">
+      <div class="widget-goal-label">Goal: <span id="widgetGoal">10,000</span></div>
+      <div class="widget-km" id="widgetKm">0.00 km</div>
+      <div class="widget-cal" id="widgetCal">0 cal</div>
+    </div>
+    <div class="widget-btns">
+      <button onclick="addSteps(100)" class="widget-add-btn">+100</button>
+      <button onclick="togglePedometer()" class="widget-pedo-btn" id="widgetPedoBtn">
+        <i class="fas fa-play" id="widgetPedoIcon"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<!-- Supabase config & client (must load before app.js) -->
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+<script src="steps.js"></script>
+</body>
+</html>

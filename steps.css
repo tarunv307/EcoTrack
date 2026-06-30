@@ -1,0 +1,200 @@
+/* ═══════════════════════════════════════════════════════════
+   ECOTRACK — STEP COUNTER & WIDGET STYLES (appended)
+═══════════════════════════════════════════════════════════ */
+.step-nav-badge {
+  margin-left: auto; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green-1); box-shadow: 0 0 8px var(--green-1);
+  animation: aiPulse 2s infinite; display: none;
+}
+.step-nav-badge.active { display: inline-block; }
+.step-date-badge {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.45rem 1rem;
+  font-size: 0.82rem; color: var(--text-secondary);
+}
+.step-hero {
+  display: flex; align-items: center; gap: 3rem;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 2.5rem;
+  margin-bottom: 1.5rem; box-shadow: var(--shadow-card);
+}
+.step-ring-wrap { position: relative; flex-shrink: 0; }
+.step-svg { filter: drop-shadow(0 0 20px rgba(34,197,94,0.2)); }
+.step-ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 12; }
+.step-ring-fill {
+  fill: none; stroke: var(--green-1); stroke-width: 12; stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(.4,0,.2,1);
+  filter: drop-shadow(0 0 8px rgba(34,197,94,0.5));
+}
+.step-ring-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.step-count-big { font-size: 2rem; font-weight: 800; color: var(--green-1); line-height: 1; letter-spacing:-1px; }
+.step-label-small { font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; }
+.step-pct-label { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); margin-top: 4px; }
+.step-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; flex: 1; }
+.step-meta-card {
+  background: var(--bg-input); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; transition: all 0.3s;
+}
+.step-meta-card:hover { border-color: var(--border-green); }
+.step-meta-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.step-meta-val { font-size: 1.4rem; font-weight: 800; color: var(--green-1); }
+.step-meta-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+.step-controls-row {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 1.5rem; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem;
+}
+.step-pedo-btn {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--green-1), var(--green-2));
+  border: none; color: #fff; font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem; font-weight: 600; padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 4px 20px var(--green-glow); flex-shrink: 0;
+}
+.step-pedo-btn:hover { transform: translateY(-2px); }
+.step-pedo-btn.active {
+  background: linear-gradient(135deg, var(--red-1), #dc2626);
+  box-shadow: 0 4px 20px rgba(239,68,68,0.3); animation: pedoPulse 1.5s infinite;
+}
+@keyframes pedoPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+}
+.step-manual-btns { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.step-add-btn {
+  background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text-secondary); font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem; font-weight: 600; padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s;
+}
+.step-add-btn:hover { background: var(--green-1); border-color: var(--green-1); color: #fff; }
+.step-custom-group { display: flex; gap: 0.5rem; }
+.step-custom-inp {
+  background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text-primary); font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem; padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm); width: 100px; outline: none;
+}
+.step-custom-inp:focus { border-color: var(--green-1); }
+.step-goal-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); margin-left: auto; }
+.step-goal-inp {
+  background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text-primary); font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; font-weight: 600; padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm); width: 100px; outline: none; text-align: center;
+}
+.step-goal-inp:focus { border-color: var(--green-1); }
+.step-milestones-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem;
+}
+.step-milestones-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+.milestones-track { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.milestone-pill {
+  display: flex; align-items: center; gap: 8px; padding: 0.5rem 1rem;
+  border-radius: 99px; font-size: 0.82rem; font-weight: 600;
+  border: 2px solid var(--border); color: var(--text-muted);
+  background: var(--bg-input); transition: all 0.4s;
+}
+.milestone-pill.reached {
+  border-color: var(--green-1); background: rgba(34,197,94,0.12);
+  color: var(--green-1); box-shadow: 0 0 16px rgba(34,197,94,0.2);
+  animation: milestoneReach 0.5s ease;
+}
+@keyframes milestoneReach {
+  0% { transform: scale(0.9); } 60% { transform: scale(1.08); } 100% { transform: scale(1); }
+}
+.notif-permission-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);
+  border-radius: var(--radius-sm); padding: 1rem 1.5rem; margin-bottom: 1.5rem;
+}
+.notif-permission-card i { color: var(--blue-1); font-size: 1.3rem; flex-shrink: 0; }
+.notif-permission-card strong { color: var(--text-primary); font-size: 0.9rem; }
+.notif-permission-card p { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+.btn-enable-notif {
+  margin-left: auto; background: var(--blue-1); border: none; color: #fff;
+  font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 600;
+  padding: 0.5rem 1.25rem; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.3s; flex-shrink: 0;
+}
+.btn-enable-notif:hover { background: #2563eb; }
+.notif-permission-card.granted { background: rgba(34,197,94,0.08); border-color: var(--border-green); }
+.notif-permission-card.granted i { color: var(--green-1); }
+.yesterday-card {
+  display: flex; align-items: center; gap: 1.5rem;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1rem 1.5rem; margin-top: 1rem;
+}
+.ycard-icon { font-size: 2rem; }
+.ycard-title { font-weight: 600; font-size: 0.9rem; color: var(--text-secondary); }
+.ycard-val { font-size: 0.85rem; color: var(--text-muted); margin-top: 3px; }
+
+/* FLOATING STEP WIDGET */
+.step-widget {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+  background: var(--bg-card); border: 1px solid var(--border-green);
+  border-radius: var(--radius); backdrop-filter: blur(20px);
+  box-shadow: var(--shadow), 0 0 30px rgba(34,197,94,0.1);
+  width: 220px; overflow: hidden; display: none;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+.step-widget.visible { display: block; animation: fadeSlideUp 0.4s ease; }
+.step-widget.minimized .step-widget-body { display: none; }
+.step-widget-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.65rem 1rem; background: rgba(34,197,94,0.08);
+  border-bottom: 1px solid var(--border-green);
+  font-size: 0.85rem; font-weight: 700; color: var(--green-1); cursor: grab;
+}
+.step-widget-header:active { cursor: grabbing; }
+.widget-header-actions { display: flex; gap: 4px; }
+.widget-nav-btn, .widget-minimize-btn {
+  background: transparent; border: none; color: var(--text-muted);
+  font-size: 0.75rem; cursor: pointer; padding: 3px 6px; border-radius: 4px; transition: all 0.2s;
+}
+.widget-nav-btn:hover, .widget-minimize-btn:hover { color: var(--green-1); background: rgba(34,197,94,0.1); }
+.step-widget-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.widget-ring-wrap { position: relative; display: flex; justify-content: center; }
+.widget-ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 6; }
+.widget-ring-fill {
+  fill: none; stroke: var(--green-1); stroke-width: 6; stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease; filter: drop-shadow(0 0 5px rgba(34,197,94,0.4));
+}
+.widget-ring-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.widget-ring-center span:first-child { font-size: 1rem; font-weight: 800; color: var(--green-1); line-height: 1; }
+.widget-pct { font-size: 0.6rem; color: var(--text-muted); margin-top: 2px; }
+.widget-info { text-align: center; font-size: 0.78rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 3px; }
+.widget-goal-label { color: var(--text-muted); font-size: 0.72rem; }
+.widget-km { font-weight: 600; color: var(--green-1); }
+.widget-cal { color: var(--text-muted); font-size: 0.72rem; }
+.widget-btns { display: flex; gap: 0.5rem; }
+.widget-add-btn {
+  flex: 1; background: var(--bg-input); border: 1px solid var(--border);
+  color: var(--text-secondary); font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem; font-weight: 600; padding: 0.4rem;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;
+}
+.widget-add-btn:hover { background: var(--green-1); color: #fff; border-color: var(--green-1); }
+.widget-pedo-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--green-1); border: none; color: #fff; font-size: 0.8rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; flex-shrink: 0; box-shadow: 0 2px 10px var(--green-glow);
+}
+.widget-pedo-btn:hover { transform: scale(1.1); }
+.widget-pedo-btn.active { background: var(--red-1); box-shadow: 0 2px 10px rgba(239,68,68,0.4); animation: pedoPulse 1.5s infinite; }
+
+@media (max-width: 800px) {
+  .step-widget { bottom: 1rem; right: 1rem; width: 200px; }
+  .step-hero { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .step-meta-grid { width: 100%; }
+  .step-controls-row { flex-direction: column; align-items: flex-start; }
+  .step-goal-row { margin-left: 0; }
+}
