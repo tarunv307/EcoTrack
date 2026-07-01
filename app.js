@@ -108,10 +108,12 @@ async function finishLoading() {
     if (ls) ls.classList.add('hidden');
     loadState();
 
+    const isRecovery = window.location.hash && window.location.hash.includes('type=recovery');
+
     try {
       if (typeof sbGetSession === 'function') {
         const session = await sbGetSession();
-        if (session) {
+        if (session && !isRecovery) {
           if (!state.user) {
             await hydrateFromSupabase();
           }
@@ -125,10 +127,14 @@ async function finishLoading() {
       console.warn("[EcoTrack] Auto-login session check failed:", e);
     }
 
-    if (state.user) {
+    if (isRecovery) {
+      document.getElementById('authScreen').classList.remove('hidden');
+      showResetPasswordFlow();
+    } else if (state.user) {
       showApp();
     } else {
       document.getElementById('authScreen').classList.remove('hidden');
+      showAuthTab('login');
     }
   }, 500);
 }
@@ -156,6 +162,8 @@ function showAuthTab(tab) {
   document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('signupFlow').classList.remove('hidden');
   document.getElementById('loginFlow').classList.add('hidden');
+  document.getElementById('forgotFlow').classList.add('hidden');
+  document.getElementById('resetPassFlow').classList.add('hidden');
 
   if (tab === 'login') {
     document.getElementById('tabLogin').classList.add('active');
@@ -224,6 +232,61 @@ async function doLogin() {
     showToast('Welcome back, ' + (state.user?.name || 'Eco Warrior') + '! 🌿', 'success');
   } catch (err) {
     showToast('Login failed: ' + (err.message || 'Check credentials'), 'error');
+  }
+}
+
+function showForgotPasswordFlow(event) {
+  if (event) event.preventDefault();
+  document.getElementById('signupFlow').classList.add('hidden');
+  document.getElementById('loginFlow').classList.add('hidden');
+  document.getElementById('resetPassFlow').classList.add('hidden');
+  document.getElementById('forgotFlow').classList.remove('hidden');
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+}
+
+function showResetPasswordFlow() {
+  document.getElementById('signupFlow').classList.add('hidden');
+  document.getElementById('loginFlow').classList.add('hidden');
+  document.getElementById('forgotFlow').classList.add('hidden');
+  document.getElementById('resetPassFlow').classList.remove('hidden');
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+}
+
+async function doForgotPassword() {
+  const email = document.getElementById('forgotEmail').value.trim();
+  if (!email) { showToast('Please enter your email', 'error'); return; }
+
+  try {
+    showToast('Sending reset link…', 'info');
+    await sbResetPasswordForEmail(email);
+    showToast('Password reset link sent to your email! 🌿', 'success');
+    showAuthTab('login');
+  } catch (err) {
+    showToast('Error sending link: ' + (err.message || 'Could not send reset link'), 'error');
+  }
+}
+
+async function doUpdatePassword() {
+  const newPass = document.getElementById('resetPassNew').value;
+  const confirmPass = document.getElementById('resetPassConfirm').value;
+  if (!newPass || !confirmPass) { showToast('Please fill in both password fields', 'error'); return; }
+  if (newPass !== confirmPass) { showToast('Passwords do not match', 'error'); return; }
+  if (newPass.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+
+  try {
+    showToast('Updating password…', 'info');
+    await sbUpdatePassword(newPass);
+    showToast('Password updated successfully! Please log in.', 'success');
+    
+    // Clear recovery hash from URL
+    window.location.hash = '';
+    
+    // Sign out to force the user to login with the new password
+    await sbLogout();
+    state.user = null;
+    showAuthTab('login');
+  } catch (err) {
+    showToast('Error updating password: ' + (err.message || 'Unknown error'), 'error');
   }
 }
 

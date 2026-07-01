@@ -75,6 +75,26 @@ async function sbLogout() {
   await sb.auth.signOut();
 }
 
+async function sbResetPasswordForEmail(email) {
+  if (!sb) throw new Error("Supabase client is not loaded.");
+  showSync('syncing');
+  const { data, error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.href.split('#')[0]
+  });
+  if (error) { showSync('offline'); throw error; }
+  showSync('synced');
+  return data;
+}
+
+async function sbUpdatePassword(newPassword) {
+  if (!sb) throw new Error("Supabase client is not loaded.");
+  showSync('syncing');
+  const { data, error } = await sb.auth.updateUser({ password: newPassword });
+  if (error) { showSync('offline'); throw error; }
+  showSync('synced');
+  return data;
+}
+
 async function sbGetSession() {
   if (!sb) return null;
   const { data } = await sb.auth.getSession();

@@ -250,6 +250,25 @@ body {
 .auth-divider:not(:empty)::before { margin-right: .5em; }
 .auth-divider:not(:empty)::after { margin-left: .5em; }
 
+/* FORGOT PASSWORD */
+.forgot-pass-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.forgot-pass-link {
+  font-size: 0.8rem;
+  color: var(--green-1);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.forgot-pass-link:hover {
+  color: var(--green-2);
+  text-decoration: underline;
+}
+
 /* GOOGLE BUTTON */
 .btn-google {
   width: 100%;
